@@ -5,3 +5,7 @@ import ArcsMiller.Correctness
 import ArcsMiller.BachHypotheses
 import ArcsMiller.Grh
 import ArcsMiller.Character
+import ArcsMiller.Numerics.Digamma
+import ArcsMiller.Numerics.ZetaLogDeriv
+import ArcsMiller.Numerics.Tail
+import ArcsMiller.Large
