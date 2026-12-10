@@ -1,0 +1,24 @@
+name = "arcs-miller"
+license = "AGPL-3.0-or-later"
+defaultTargets = ["ArcsMiller"]
+
+# Same Mathlib commit as arcs-bound (v1.0.0) and lean-base.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "3e1821461a4bc54072a3bd970e5a2ea5d9fd9713"
+
+# lean-base (namespace LeanBase), the commit pinned by arcs-bound v1.0.0
+[[require]]
+name = "LeanBase"
+git = "https://github.com/anthem87/lean-base"
+rev = "08d8973a6d58a5c67ee24b6cd7d5e56dfb1e6ead"
+
+# arcs-bound (namespace ArcsBound), tag v1.0.0
+[[require]]
+name = "arcs-bound"
+git = "https://github.com/anthem87/arcs-bound"
+rev = "f196d85762115b62c661811adb219aac7a1490ef"
+
+[[lean_lib]]
+name = "ArcsMiller"
