@@ -187,6 +187,10 @@ constants), `Real.eulerMascheroniConstant`, `riemannZeta` and its derivative at 
 *Status:* not in Mathlib. It packages Lemma 4.4 and Lemmas 5.1, 5.4–5.6 of the paper (Hadamard
 product and explicit estimates for `L′/L`, sums over zeros `Σ 1/|ρ + a|²`); none of these is
 in Mathlib, cps, lean-base, arcs-bound or arcs-bridge.
+*Update (lean-base `v1.1.0`):* the Hadamard product of `Λ(s, χ)` (χ primitive, χ ≠ 1), the formula
+`Re B(χ) = −½ log N − Σ_ρ Re(1/ρ)` and, under GRH, `Σ_ρ m_ρ β/(β² + γ²) = Re Λ′/Λ(1/2 + β, χ)
++ ½ log N` are now in lean-base (`LeanBase.Classical.Analytic`). `BachLemma61` itself is still a
+named hypothesis.
 Closest existing pieces, for the style of the statement only:
 * cps: `CpsLean.TruncatedExplicitFormula` (`lean/CpsLean/Classical/TruncatedExplicitFormula.lean`,
   `ζ` only, constant not explicit), `CpsLean.RiemannVonMangoldt` (`ζ` only, `O`-form),

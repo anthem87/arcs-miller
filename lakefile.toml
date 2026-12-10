@@ -1,6 +1,6 @@
 name = "arcs-miller"
 license = "AGPL-3.0-or-later"
-defaultTargets = ["ArcsMiller", "PrimeNumberTheoremAnd"]
+defaultTargets = ["ArcsMiller"]
 
 # Same Mathlib commit as arcs-bound (v1.0.0) and lean-base.
 [[require]]
@@ -8,11 +8,13 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "3e1821461a4bc54072a3bd970e5a2ea5d9fd9713"
 
-# lean-base (namespace LeanBase), the commit pinned by arcs-bound v1.0.0
+# lean-base (namespace LeanBase), tag v1.1.0 on main: v1.0.0 (the commit pinned by
+# arcs-bound v1.0.0) plus the vendored Hadamard factorization (library PrimeNumberTheoremAnd)
+# and LeanBase.Classical.Analytic
 [[require]]
 name = "LeanBase"
 git = "https://github.com/anthem87/lean-base"
-rev = "08d8973a6d58a5c67ee24b6cd7d5e56dfb1e6ead"
+rev = "4db09de475ff4d04cd5a83a0671de0dd08b39e0d"
 
 # arcs-bound (namespace ArcsBound), tag v1.0.0
 [[require]]
@@ -22,26 +24,3 @@ rev = "f196d85762115b62c661811adb219aac7a1490ef"
 
 [[lean_lib]]
 name = "ArcsMiller"
-
-# PrimeNumberTheoremAnd modules (Hadamard factorization), vendored from
-# https://github.com/AndrewVSutherland/schoenfeld-rh-lean at 0e52d7b1a83fb548f6395546828a923a2e3d9627,
-# itself vendoring https://github.com/AlexKontorovich/PrimeNumberTheoremAnd at
-# a4fb6989b07e9c76b511807ae93e33e25b820e9b (Apache-2.0). See ArcsMiller/Vendor/PNT/NOTICE.
-# Module names are kept (PrimeNumberTheoremAnd.*). leanOptions as upstream, except
-# warn.sorry (upstream: false), left at its default so that any sorry would be reported.
-[[lean_lib]]
-name = "PrimeNumberTheoremAnd"
-srcDir = "ArcsMiller/Vendor/PNT"
-globs = ["PrimeNumberTheoremAnd.+"]
-
-[lean_lib.leanOptions]
-pp.unicode.fun = true
-pp.proofs.withType = false
-autoImplicit = false
-relaxedAutoImplicit = false
-linter.mathlibStandardSet = true
-linter.style.header = false
-linter.style.openClassical = false
-linter.style.longLine = false
-linter.style.emptyLine = false
-linter.flexible = true

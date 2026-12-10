@@ -121,8 +121,10 @@ from arcs-bound `GRH_dai_tetti`. Nothing in lean-base or arcs-bound covers stron
 ## Dependencies
 
 Same Lean toolchain (`v4.36.0-rc2`) and Mathlib commit (`3e18214`) as arcs-bound.
-`lakefile.toml` requires lean-base at `08d8973` and arcs-bound at tag `v1.0.0` (`f196d85`),
-both by git. Fetch the Mathlib cache with `lake exe cache get` before `lake build`.
+`lakefile.toml` requires lean-base at tag `v1.1.0` (`4db09de`) and arcs-bound at tag `v1.0.0`
+(`f196d85`), both by git. lean-base `v1.1.0` is `v1.0.0` (`08d8973`, the commit pinned by
+arcs-bound `v1.0.0`) plus the Hadamard factorization of PrimeNumberTheoremAnd, vendored unmodified
+from schoenfeld-rh-lean, and Dirichlet `L`-function results built on it. Fetch the Mathlib cache with `lake exe cache get` before `lake build`.
 
 ## How to check
 
