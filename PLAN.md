@@ -1,4 +1,30 @@
-# PLAN — from GRH to `BachBound` (phase 2, plan only)
+# PLAN — from GRH to `BachBound`
+
+## Status: phase 2 carried out
+
+`bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61) (hRS : BachConstants) :
+BachBound` and `millerTest_correct_of_tetti` are proved (`ArcsMiller/Final.lean`), axioms
+`propext`, `Classical.choice`, `Quot.sound` only. The sections below are the plan as written
+before the work, kept for reference; where the formalization departs from them or from the paper:
+
+* `BachLemma61` (H3.1) is stated at `a = 1/2` only, for `x ≥ 2 (log 1000)²` only, with
+  antecedent RH ∧ GRH for every character mod `m`: each choice makes it weaker than the printed
+  Lemma 6.1 (the printed lemma has no range for `x` and fails for small `x` and even `χ`).
+* `BachConstants` (H3.2) holds only `A = 1.03883`. `B` is not needed: the term `−μ(x)/x^(1+a)` of
+  Lemma 6.3 is dropped (it is `≤ 0`), which gives `3A/√(x − 1)` instead of Bach's bound with `B`;
+  the tail bound is proved by discrete summation by parts (`ArcsMiller/Numerics/Tail.lean`).
+* The values of `ψ` and `ζ′/ζ` that Bach takes from [1, 46] are not hypotheses: `ψ(3/4)`,
+  `ψ(5/4)` are proved in closed form from Mathlib, and `ζ′/ζ(3/2) ≤ −(log 2/2^(3/2) + log 3/3^(3/2))`
+  from the Dirichlet series of `Λ`.
+* Only `t(x) ≤ 0` is used; Bach's lower bound `0 ≤ log m + t(x)` is not needed.
+* L1.1 (generation form) and L5.1 (convexity argument) are not used: for `3 ≤ m < 1000` a
+  kernel-checked certificate gives a small divisor or a small primitive root for every `m`
+  (`ArcsMiller/Small.lean`, `decide +kernel`).
+* Bach's reduction to a maximal subgroup is not needed: the character comes directly from
+  duality on `(ZMod m)ˣ ⧸ H` (`ArcsMiller/Character.lean`).
+
+---
+
 
 Goal: replace the named hypothesis `ArcsMiller.BachBound` by a theorem whose premises are
 
@@ -211,19 +237,20 @@ Premises visible in the statement: `TettiPrimitivi` (Alpöge's bound, arcs-bound
 Lemma 6.1 and the Rosser–Schoenfeld constants of Lemma 6.3. `#print axioms` must stay at
 `propext`, `Classical.choice`, `Quot.sound`.
 
-## Summary of what exists
+## Summary (after phase 2)
 
 | Ingredient | Where | Status |
 |---|---|---|
-| Strong liars in a proper subgroup | arcs-miller `exists_proper_subgroup_strongLiars` | proved |
-| `gcd(a, n) > 1` ⇒ strong witness | arcs-miller `strongWitness_of_gcd` | proved |
-| `BachBound` (Theorem 2 form) ⇒ Miller test correct | arcs-miller `millerTest_correct` | proved |
-| Duality for finite abelian groups | Mathlib `CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity` | exists |
-| Character orthogonality | Mathlib `DirichletCharacter.sum_char_inv_mul_char_eq` | exists |
-| `L(s, χ) ≠ 0` on `Re s ≥ 1` | Mathlib `DirichletCharacter.LFunction_ne_zero_of_one_le_re` | exists |
-| GRH for all Dirichlet `L` | arcs-bound `GRH_dai_tetti` | conditional on `TettiPrimitivi` |
-| Imprimitive ↔ primitive zeros in the strip | arcs-bound `zeri_striscia_primitivo`, `LFunction_primitivo` | exists |
-| Bach Lemma 6.1 (from Lemma 4.4, §5) | — | named hypothesis to add (H3.1) |
-| Rosser–Schoenfeld constants `A`, `B` | — | named hypothesis to add (H3.2) |
-| Numerics of `ψ`, `ζ′/ζ` at `3/2`, `3/4`, `5/4` | — | to prove or state (L4.1) |
-| Small `n < 1000` | — | to write (§5) |
+| Strong liars in a proper subgroup | `exists_proper_subgroup_strongLiars` | proved |
+| `gcd(a, n) > 1` ⇒ strong witness | `strongWitness_of_gcd` | proved |
+| `BachBound` ⇒ Miller test correct | `millerTest_correct` | proved |
+| Character with `H ⊆ ker χ` | `exists_dirichletCharacter_of_ne_top` | proved |
+| RH and GRH for all characters mod `m` | `erh_of_tetti` (from `GRH_dai_tetti`) | conditional on `TettiPrimitivi` |
+| Bach Lemma 6.1 | `BachLemma61` | named hypothesis |
+| `μ(t) ≤ 1.03883 t` | `BachConstants` | named hypothesis |
+| `ψ(3/4)`, `ψ(5/4)` | `re_digamma_three_quarters`, `re_digamma_five_quarters` | proved |
+| `ζ′/ζ(3/2)` upper bound | `re_zeta_logDeriv_three_halves_le` | proved |
+| Tail of `Σ Λ(n)/n^(3/2)` | `vonMangoldtTail_half_le` | proved from `BachConstants` |
+| `BachBound` for `m ≥ 1000` | `bachBound_of_ge_1000` | proved from the three premises |
+| `BachBound` for `3 ≤ m < 1000` | `bachBound_of_lt_1000` | proved, no hypothesis |
+| `BachBound` | `bachBound_of_tetti` | proved from the three premises |

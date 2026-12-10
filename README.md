@@ -1,7 +1,9 @@
 # arcs-miller
 
-Lean 4 formalization of the deterministic Miller test and of its correctness under a named
-hypothesis on small non-residues of proper subgroups of `(ZMod n)ˣ` (Bach 1990).
+Lean 4 formalization of the deterministic Miller test and of its correctness, in two steps: under the
+named hypothesis `BachBound` (Bach 1990, Theorem 2), then with `BachBound` proved from the premise
+of arcs-bound (`ArcsBound.TettiPrimitivi`, Alpöge's bound) and two classical statements of Bach's
+paper, kept as named hypotheses.
 
 License: AGPL-3.0-or-later.
 
@@ -36,7 +38,37 @@ def BachBound : Prop :=
 
 theorem millerTest_correct (h : BachBound) {n : ℕ} (hodd : Odd n) (hn3 : 3 ≤ n) :
     millerTest ⌊2 * Real.log n ^ 2⌋₊ n = true ↔ n.Prime
+
+-- Phase 2
+theorem bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61)
+    (hRS : BachConstants) : BachBound
+
+theorem millerTest_correct_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61)
+    (hRS : BachConstants) {n : ℕ} (hodd : Odd n) (hn3 : 3 ≤ n) :
+    millerTest ⌊2 * Real.log n ^ 2⌋₊ n = true ↔ n.Prime
 ```
+
+## What is proved and what is assumed
+
+Proved (kernel-checked, axioms `propext`, `Classical.choice`, `Quot.sound` only):
+
+* the algebra of the Miller test and `millerTest_correct` under `BachBound`;
+* `BachBound` for `3 ≤ m < 1000`, with no hypothesis (`bachBound_of_lt_1000`: a small divisor
+  or a small primitive root, certificate checked by `decide +kernel`);
+* `BachBound` for `m ≥ 1000` from the three premises below, following Bach's proof of Theorem 2
+  with `a = 1/2` (`bachBound_of_ge_1000`): the character detecting a proper subgroup, ERH from
+  `TettiPrimitivi`, `ψ(3/4)` and `ψ(5/4)` in closed form, a bound on `ζ′/ζ(3/2)`, the tail
+  `Σ_{n ≥ x} Λ(n)/n^(3/2)` by summation by parts, and all numerics with rational bounds.
+
+Assumed (hypotheses of the final theorems, not axioms):
+
+* `ArcsBound.TettiPrimitivi`: Alpöge's bound, the named premise of arcs-bound v1.0.0. It gives
+  RH and GRH for every Dirichlet character (`ArcsBound.GRH_dai_tetti`).
+* `BachLemma61`: Bach's Lemma 6.1 (p. 370), at `a = 1/2`, for `x ≥ 2 (log 1000)²`, with ERH as
+  an explicit antecedent (see its docstring for why each restriction makes it weaker than the
+  printed lemma).
+* `BachConstants`: `μ(t) ≤ 1.03883 t` for all `t > 0`, the constant `A` of Bach's Lemma 6.3
+  (p. 371), from Rosser–Schoenfeld (1962), (3.35). The constant `B` is not used.
 
 Also: `millerTest_of_prime` (a prime passes for every `B`, no hypothesis),
 `millerTest_correct_of_le` (any `B ≥ ⌊2 (log n)²⌋₊`), and the computable bound
@@ -64,6 +96,14 @@ paper is in `refs/`.
   `{x | x^m = ±1}` with `m = 2^{r₀} d`, proper via `ZMod.chineseRemainder`
   (Crandall–Pomerance §3.5; Bach 1990 §3).
 * `ArcsMiller/Correctness.lean`: `BachBound`, `millerTest_correct`, `millerBound`.
+* `ArcsMiller/BachHypotheses.lean`: `r`, `s`, `t` of Lemma 6.1, `BachLemma61`, `BachConstants`.
+* `ArcsMiller/Grh.lean`: ERH for `ζ` and every character mod `m` from `TettiPrimitivi`.
+* `ArcsMiller/Character.lean`: a proper subgroup lies in the kernel of a nonprincipal character.
+* `ArcsMiller/Numerics/`: `ψ(3/4)`, `ψ(5/4)`; `ζ′/ζ(3/2)`; the tail of `Σ Λ(n)/n^(3/2)`.
+* `ArcsMiller/Large.lean`: `t ≤ 0`, bounds on `r`, `s`, and `BachBound` for `m ≥ 1000`.
+* `ArcsMiller/Small.lean`: `BachBound` for `3 ≤ m < 1000` (kernel certificate).
+* `ArcsMiller/Final.lean`: `bachBound_of_tetti`, `millerTest_correct_of_tetti`.
+* `checks/bach_values.py`: numerical sanity check of the transcribed constants (see below).
 * `Axioms.lean`: `#print axioms` for the main declarations.
 * `Eval.lean`: numerical runs (see below).
 
@@ -73,8 +113,10 @@ Mathlib has Fermat pseudoprimes (`Mathlib/NumberTheory/FermatPsp.lean`) and Carm
 (`Mathlib/NumberTheory/CarmichaelNumber.lean`), but no strong pseudoprimes or Miller–Rabin.
 Used from Mathlib: `Nat.powMod` (core), `padicValNat`, `Nat.divMaxPow`,
 `ZMod.pow_card_sub_one_eq_one`, `ZMod.chineseRemainder`, `ZMod.unitOfCoprime`,
-`Nat.squarefree_iff_prime_squarefree`, `Real.log_two_lt_d9`. Nothing in lean-base or arcs-bound
-covers strong witnesses; arcs-bound enters only through the plan.
+`Nat.squarefree_iff_prime_squarefree`, `Real.log_two_lt_d9`. Phase 2 uses `Complex.digamma`
+(`digamma_one_half`, `digamma_two_mul`, `digamma_one_sub`), `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`,
+`Chebyshev.psi`, `CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity`, `MulChar.ofUnitHom`, and
+from arcs-bound `GRH_dai_tetti`. Nothing in lean-base or arcs-bound covers strong witnesses.
 
 ## Dependencies
 
@@ -90,6 +132,7 @@ lake build
 lake env lean DepsCheck.lean   # GRH_dai_tetti, TettiPrimitivi resolve
 lake env lean Axioms.lean
 lake env lean Eval.lean
+uv run --with mpmath python checks/bach_values.py   # numerical check, not a proof
 ```
 
 ## Numerical runs (`#eval`, not proofs)
@@ -100,3 +143,12 @@ lake env lean Eval.lean
 for every odd `n` with `3 ≤ n ≤ 10^5`, once with `millerBound` and once with
 `⌊2 (log n)²⌋₊` computed in `Float`. Both comparisons report no disagreement. These are `#eval`
 computations: they are not checked by the kernel and are not part of any theorem.
+
+## Numerical check of the transcribed constants (not a proof)
+
+`checks/bach_values.py` (mpmath, 40 digits) checks the values the Lean proof takes from the
+literature or uses as rational bounds: `max ψ(n)/n = 1.03882058…` at `n = 113` for `n ≤ 10⁷`
+(below `A = 1.03883`); the constant `B = 2.05282` for `n ≤ 10⁷` (informational, not assumed);
+the closed forms of `ψ(3/4)`, `ψ(5/4)`; `ζ′/ζ(3/2) = −1.5052…`; the margins `t(x₀) ≤ 0` and
+`(9/8)(1 + r + 2s/log 1000) < √2` at `x₀ = 2 (log 1000)²`. It is floating-point arithmetic on
+a finite range: a check, not a proof.
