@@ -9,3 +9,4 @@ import ArcsMiller.Numerics.Digamma
 import ArcsMiller.Numerics.ZetaLogDeriv
 import ArcsMiller.Numerics.Tail
 import ArcsMiller.Large
+import ArcsMiller.Small
