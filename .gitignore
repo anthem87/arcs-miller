@@ -1,4 +1,4 @@
 /.lake
 /checks/.venv
-# Copy of the cited paper (AMS copyright): kept locally, not redistributed
-/refs/*.pdf
+# Local copies of the cited papers (AMS copyright) and of the paper sources: never tracked
+/refs/

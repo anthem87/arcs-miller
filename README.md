@@ -1,5 +1,7 @@
 # arcs-miller
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25104620.svg)](https://doi.org/10.5281/zenodo.25104620)
+
 Lean 4 formalization of the deterministic Miller test and of its correctness, in two steps: under the
 named hypothesis `BachBound` (Bach 1990, Theorem 2), then with `BachBound` proved from the premise
 of arcs-bound (`ArcsBound.TettiPrimitivi`, Alpöge's bound) and one classical constant, the `A` of
@@ -74,23 +76,26 @@ Assumed (hypotheses of the final theorems, not axioms):
 
 * `ArcsBound.TettiPrimitivi`: Alpöge's bound, the named premise of arcs-bound v1.0.0. It gives
   RH and GRH for every Dirichlet character (`ArcsBound.GRH_dai_tetti`).
-* `BachConstants`: `μ(t) ≤ 1.03883 t` for all `t > 0`, the constant `A` of Bach's Lemma 6.3
-  (p. 371), from Rosser–Schoenfeld (1962), (3.35). The constant `B` is not used.
+* `BachConstants`: `Chebyshev.psi t ≤ 1.03883 * t` for all `t > 0` (Chebyshev's function, written
+  `μ` by Bach), the constant `A` of Bach's Lemma 6.3 (p. 371), from Rosser–Schoenfeld (1962),
+  (3.35). The constant `B` is not used.
 
 Also: `millerTest_of_prime` (a prime passes for every `B`, no hypothesis),
 `millerTest_correct_of_le` (any `B ≥ ⌊2 (log n)²⌋₊`), and the computable bound
 `millerBound n = (Nat.log 2 n + 1) ^ 2` with `floor_le_millerBound` and
 `millerTest_millerBound_correct`.
 
-`BachBound` is a hypothesis of the final theorem, not an axiom and not proved here. It is
-Theorem 2 of E. Bach, *Explicit bounds for primality testing and related problems*, Math. Comp.
-55 (1990), §6, p. 372 (under ERH), at `x = 2 (log n)²`: some positive integer below
+`BachBound` is Theorem 2 of E. Bach, *Explicit bounds for primality testing and related problems*,
+Math. Comp. 55 (1990), §6, p. 372 (under ERH), at `x = 2 (log n)²`: some positive integer below
 `2 (log n)²` is not in `H`, either because it is not prime to `n` or because its class is a unit
-outside `H`. In `millerTest_correct` the non-coprime case gives a witness by `strongWitness_of_gcd`;
-when that integer is `≥ n` (small `n` only), the least prime factor of `n` is used instead.
-`PLAN.md` §0 transcribes Theorems 2 and 3 and compares them with `BachBound`; the rest of
-`PLAN.md` describes the route to `BachBound` from `ArcsBound.GRH_dai_tetti`. A copy of the
-paper is in `refs/`.
+outside `H`. It is the hypothesis of `millerTest_correct`, and it is proved under
+`ArcsBound.TettiPrimitivi` and `BachConstants` (`bachBound_of_tetti`, `ArcsMiller/Final.lean`),
+from `bachBound_of_lt_1000` and `bachBound_of_ge_1000`. In `millerTest_correct` the non-coprime
+case gives a witness by `strongWitness_of_gcd`; when that integer is `≥ n` (small `n` only), the
+least prime factor of `n` is used instead. `PLAN.md` §0 transcribes Theorems 2 and 3 and compares
+them with `BachBound`; the rest of `PLAN.md` describes the route to `BachBound` from
+`ArcsBound.GRH_dai_tetti`. The paper that describes this development is on Zenodo (see
+[Paper](#paper)).
 
 ## Files
 
@@ -181,3 +186,18 @@ literature or uses as rational bounds: `max ψ(n)/n = 1.03882058…` at `n = 113
 the closed forms of `ψ(3/4)`, `ψ(5/4)`; `ζ′/ζ(3/2) = −1.5052…`; the margins `t(x₀) ≤ 0` and
 `(9/8)(1 + r + 2s/log 1000) < √2` at `x₀ = 2 (log 1000)²`. It is floating-point arithmetic on
 a finite range: a check, not a proof.
+
+## Paper
+
+A. Mennillo, "A formalization of the correctness of a deterministic Miller primality test through
+the arcs of subset sums on primes and their bound", Zenodo, 2026,
+doi:[10.5281/zenodo.25104590](https://doi.org/10.5281/zenodo.25104590).
+
+## How to cite
+
+* Software, this release (`v0.1.0`):
+  doi:[10.5281/zenodo.25104620](https://doi.org/10.5281/zenodo.25104620); all versions:
+  doi:[10.5281/zenodo.25104619](https://doi.org/10.5281/zenodo.25104619).
+* Paper: doi:[10.5281/zenodo.25104590](https://doi.org/10.5281/zenodo.25104590).
+
+`CITATION.cff` contains the same data.
