@@ -10,4 +10,9 @@ import ArcsMiller.Numerics.ZetaLogDeriv
 import ArcsMiller.Numerics.Tail
 import ArcsMiller.Large
 import ArcsMiller.Small
+import ArcsMiller.Explicit
+import ArcsMiller.ExplicitOdd
+import ArcsMiller.Lemma61
+import ArcsMiller.Lemma61Bound
+import ArcsMiller.Lemma61Proof
 import ArcsMiller.Final

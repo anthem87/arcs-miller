@@ -1,12 +1,20 @@
 # PLAN — from GRH to `BachBound`
 
-## Status: phase 2 carried out
+## Status: phase 2 carried out, Lemma 6.1 proved
 
-`bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61) (hRS : BachConstants) :
-BachBound` and `millerTest_correct_of_tetti` are proved (`ArcsMiller/Final.lean`), axioms
+`bachLemma61 : BachLemma61` (`ArcsMiller/Lemma61Proof.lean`), and
+`bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hRS : BachConstants) : BachBound` and
+`millerTest_correct_of_tetti` are proved (`ArcsMiller/Final.lean`), axioms
 `propext`, `Classical.choice`, `Quot.sound` only. The sections below are the plan as written
 before the work, kept for reference; where the formalization departs from them or from the paper:
 
+* `BachLemma61` (H3.1) is no longer a hypothesis. Its proof differs from Bach's text only in
+  bookkeeping: the Hadamard expansions of `ξ` and `Λ(s, χ)` are centred at `s = 2` (as in Bach's
+  proof of Lemma 5.4), so that `B(χ)` and `B_ξ` cancel; each zero term is bounded by
+  `(√x + (5/2) x^(−1/2) log x + x^(−1/2))/|ρ + 1/2|²` using `|2 − ρ| ≥ |ρ + 1/2|` on the critical
+  line; for odd `χ` the trivial zeros are replaced by `J_x[∫₀¹ u^s/(1 + u) du] ≥ 0`. The
+  primitive case holds for `x ≥ 64`; the reduction from `χ` modulo `m` to its primitive character
+  uses `log N ≤ log m` and GRH for `χ` (`L(s, χ) = L(s, χ*) ∏_{p ∣ m}(1 − χ*(p) p^(−s))`).
 * `BachLemma61` (H3.1) is stated at `a = 1/2` only, for `x ≥ 2 (log 1000)²` only, with
   antecedent RH ∧ GRH for every character mod `m`: each choice makes it weaker than the printed
   Lemma 6.1 (the printed lemma has no range for `x` and fails for small `x` and even `χ`).
@@ -189,8 +197,8 @@ product and explicit estimates for `L′/L`, sums over zeros `Σ 1/|ρ + a|²`);
 in Mathlib, cps, lean-base, arcs-bound or arcs-bridge.
 *Update (lean-base `v1.1.0`):* the Hadamard product of `Λ(s, χ)` (χ primitive, χ ≠ 1), the formula
 `Re B(χ) = −½ log N − Σ_ρ Re(1/ρ)` and, under GRH, `Σ_ρ m_ρ β/(β² + γ²) = Re Λ′/Λ(1/2 + β, χ)
-+ ½ log N` are now in lean-base (`LeanBase.Classical.Analytic`). `BachLemma61` itself is still a
-named hypothesis.
++ ½ log N` are now in lean-base (`LeanBase.Classical.Analytic`). *Update (lean-base `v1.2.0`):*
+`BachLemma61` is proved (`ArcsMiller.bachLemma61`).
 Closest existing pieces, for the style of the statement only:
 * cps: `CpsLean.TruncatedExplicitFormula` (`lean/CpsLean/Classical/TruncatedExplicitFormula.lean`,
   `ζ` only, constant not explicit), `CpsLean.RiemannVonMangoldt` (`ζ` only, `O`-form),

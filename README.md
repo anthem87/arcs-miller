@@ -2,8 +2,9 @@
 
 Lean 4 formalization of the deterministic Miller test and of its correctness, in two steps: under the
 named hypothesis `BachBound` (Bach 1990, Theorem 2), then with `BachBound` proved from the premise
-of arcs-bound (`ArcsBound.TettiPrimitivi`, Alpöge's bound) and two classical statements of Bach's
-paper, kept as named hypotheses.
+of arcs-bound (`ArcsBound.TettiPrimitivi`, Alpöge's bound) and one classical constant, the `A` of
+Bach's Lemma 6.3 from Rosser–Schoenfeld (1962), kept as a named hypothesis. Bach's Lemma 6.1
+(Bach 1990) is proved.
 
 License: AGPL-3.0-or-later.
 
@@ -40,11 +41,12 @@ theorem millerTest_correct (h : BachBound) {n : ℕ} (hodd : Odd n) (hn3 : 3 ≤
     millerTest ⌊2 * Real.log n ^ 2⌋₊ n = true ↔ n.Prime
 
 -- Phase 2
-theorem bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61)
-    (hRS : BachConstants) : BachBound
+theorem bachLemma61 : BachLemma61
 
-theorem millerTest_correct_of_tetti (h : ArcsBound.TettiPrimitivi) (hL : BachLemma61)
-    (hRS : BachConstants) {n : ℕ} (hodd : Odd n) (hn3 : 3 ≤ n) :
+theorem bachBound_of_tetti (h : ArcsBound.TettiPrimitivi) (hRS : BachConstants) : BachBound
+
+theorem millerTest_correct_of_tetti (h : ArcsBound.TettiPrimitivi) (hRS : BachConstants) {n : ℕ}
+    (hodd : Odd n) (hn3 : 3 ≤ n) :
     millerTest ⌊2 * Real.log n ^ 2⌋₊ n = true ↔ n.Prime
 ```
 
@@ -55,7 +57,15 @@ Proved (kernel-checked, axioms `propext`, `Classical.choice`, `Quot.sound` only)
 * the algebra of the Miller test and `millerTest_correct` under `BachBound`;
 * `BachBound` for `3 ≤ m < 1000`, with no hypothesis (`bachBound_of_lt_1000`: a small divisor
   or a small primitive root, certificate checked by `decide +kernel`);
-* `BachBound` for `m ≥ 1000` from the three premises below, following Bach's proof of Theorem 2
+* Bach's Lemma 6.1 (p. 370) at `a = 1/2`, for `x ≥ 2 (log 1000)²`, under RH and GRH for the
+  characters modulo `m` (`bachLemma61`). For a primitive character (`bach_lemma61_primitive`):
+  the kernel `x^s/(s + 1/2)²` on `Re s = 2` applied to `−ζ′/ζ + L′/L = Σ Λ(n)(1 − χ(n)) n^(−s)`
+  (Bach's Lemmas 4.1 and 4.4); the Hadamard expansions of `ξ` and `Λ(s, χ)` centred at `s = 2`;
+  the sums over zeros on the critical line bounded through `Σ m_ρ/|ρ|²` for `ζ` and
+  `Σ m_ρ/(1 + γ²)` for `L` (Bach's Lemmas 5.4–5.6); for odd `χ` the trivial zeros replaced by
+  `J_x[∫₀¹ u^s/(1 + u) du] ≥ 0`. Then the passage to the primitive character inducing `χ`
+  (Mathlib's `primitiveCharacter`, `LFunction_changeLevel`).
+* `BachBound` for `m ≥ 1000` from the two premises below and `bachLemma61`, following Bach's proof of Theorem 2
   with `a = 1/2` (`bachBound_of_ge_1000`): the character detecting a proper subgroup, ERH from
   `TettiPrimitivi`, `ψ(3/4)` and `ψ(5/4)` in closed form, a bound on `ζ′/ζ(3/2)`, the tail
   `Σ_{n ≥ x} Λ(n)/n^(3/2)` by summation by parts, and all numerics with rational bounds.
@@ -64,9 +74,6 @@ Assumed (hypotheses of the final theorems, not axioms):
 
 * `ArcsBound.TettiPrimitivi`: Alpöge's bound, the named premise of arcs-bound v1.0.0. It gives
   RH and GRH for every Dirichlet character (`ArcsBound.GRH_dai_tetti`).
-* `BachLemma61`: Bach's Lemma 6.1 (p. 370), at `a = 1/2`, for `x ≥ 2 (log 1000)²`, with ERH as
-  an explicit antecedent (see its docstring for why each restriction makes it weaker than the
-  printed lemma).
 * `BachConstants`: `μ(t) ≤ 1.03883 t` for all `t > 0`, the constant `A` of Bach's Lemma 6.3
   (p. 371), from Rosser–Schoenfeld (1962), (3.35). The constant `B` is not used.
 
@@ -96,7 +103,16 @@ paper is in `refs/`.
   `{x | x^m = ±1}` with `m = 2^{r₀} d`, proper via `ZMod.chineseRemainder`
   (Crandall–Pomerance §3.5; Bach 1990 §3).
 * `ArcsMiller/Correctness.lean`: `BachBound`, `millerTest_correct`, `millerBound`.
-* `ArcsMiller/BachHypotheses.lean`: `r`, `s`, `t` of Lemma 6.1, `BachLemma61`, `BachConstants`.
+* `ArcsMiller/BachHypotheses.lean`: `r`, `s`, `t` of Lemma 6.1, the statement `BachLemma61`
+  (with the restrictions explained in its docstring), `BachConstants`.
+* `ArcsMiller/Explicit.lean`: the line integral `J_x[F]` with kernel `x^s/(s + 1/2)²`, its value
+  on a Dirichlet series (`J_LSeries`) and on a sum over zeros (`J_zeroSum`).
+* `ArcsMiller/ExplicitOdd.lean`: `J_x[∫₀¹ u^s/(1 + u) du]` is real and `≥ 0`.
+* `ArcsMiller/Lemma61.lean`: the explicit formula (`explicit_formula`) and the bound on each zero
+  term (`norm_Jpair_le`).
+* `ArcsMiller/Lemma61Bound.lean`: the archimedean term, the sums over zeros, and Lemma 6.1 for a
+  primitive character (`bach_lemma61_primitive`).
+* `ArcsMiller/Lemma61Proof.lean`: `bachLemma61`, through the primitive character.
 * `ArcsMiller/Grh.lean`: ERH for `ζ` and every character mod `m` from `TettiPrimitivi`.
 * `ArcsMiller/Character.lean`: a proper subgroup lies in the kernel of a nonprincipal character.
 * `ArcsMiller/Numerics/`: `ψ(3/4)`, `ψ(5/4)`; `ζ′/ζ(3/2)`; the tail of `Σ Λ(n)/n^(3/2)`.
@@ -118,13 +134,24 @@ Used from Mathlib: `Nat.powMod` (core), `padicValNat`, `Nat.divMaxPow`,
 `Chebyshev.psi`, `CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity`, `MulChar.ofUnitHom`, and
 from arcs-bound `GRH_dai_tetti`. Nothing in lean-base or arcs-bound covers strong witnesses.
 
+For Lemma 6.1: from lean-base, `LeanBase.Classical.Analytic` (Hadamard's formula for
+`Λ(s, χ)` and the sum `Σ m_ρ/(1 + γ²)` under GRH; the Perron integrals of `x^s/(s + a)²`; Riemann's
+`ξ` and `Σ m_ρ/|ρ|²` under RH; the ratio `Γℝ(s)/Γℝ(s + 1)`). These rest on the Hadamard
+factorization of entire functions of finite order, from the PrimeNumberTheoremAnd project, vendored
+in lean-base as in A. V. Sutherland's schoenfeld-rh-lean; the treatment of the explicit formula
+(Mellin inversion of indicator functions, `L¹` bounds that make the sums over zeros absolutely
+convergent) follows PrimeNumberTheoremAnd and Sutherland. From Mathlib: `mellinInv_mellin_eq`,
+`completedLFunction`, `DirichletCharacter.primitiveCharacter`, `LFunction_changeLevel`.
+
 ## Dependencies
 
 Same Lean toolchain (`v4.36.0-rc2`) and Mathlib commit (`3e18214`) as arcs-bound.
-`lakefile.toml` requires lean-base at tag `v1.1.0` (`4db09de`) and arcs-bound at tag `v1.0.0`
-(`f196d85`), both by git. lean-base `v1.1.0` is `v1.0.0` (`08d8973`, the commit pinned by
+`lakefile.toml` requires lean-base at tag `v1.2.0` (`a97f7e1`) and arcs-bound at tag `v1.0.0`
+(`f196d85`), both by git. lean-base `v1.2.0` is `v1.0.0` (`08d8973`, the commit pinned by
 arcs-bound `v1.0.0`) plus the Hadamard factorization of PrimeNumberTheoremAnd, vendored unmodified
-from schoenfeld-rh-lean, and Dirichlet `L`-function results built on it. Fetch the Mathlib cache with `lake exe cache get` before `lake build`.
+from schoenfeld-rh-lean, the Dirichlet `L`-function results built on it (`v1.1.0`), and the Perron
+integrals, `ξ` and the `Γℝ` ratio used for Lemma 6.1 (`v1.2.0`). Fetch the Mathlib cache with
+`lake exe cache get` before `lake build`.
 
 ## How to check
 

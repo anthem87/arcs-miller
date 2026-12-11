@@ -8,7 +8,7 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
 /-!
-# The two classical hypotheses from Bach (1990)
+# Two statements from Bach (1990): Lemma 6.1 and the constant `A`
 
 Source: E. Bach, *Explicit bounds for primality testing and related problems*, Math. Comp. 55
 (1990), no. 191, 355–380. Page numbers are those of the journal.
@@ -17,7 +17,8 @@ Source: E. Bach, *Explicit bounds for primality testing and related problems*, M
   explicit antecedent.
 * `BachConstants`: the constant `A = 1.03883` of Lemma 6.3 (p. 371), from Rosser–Schoenfeld.
 
-Both are named hypotheses, not axioms, and are not proved here.
+Both are `Prop`-valued definitions, not axioms. `BachLemma61` is proved
+(`ArcsMiller.bachLemma61`, in `ArcsMiller.Lemma61Proof`); `BachConstants` is a named hypothesis.
 
 The functions `r`, `s`, `t` of Lemma 6.1 are written as in the paper, for a general `a`:
 
@@ -58,14 +59,14 @@ noncomputable def bachT (a β x : ℝ) : ℝ :=
     + 2 * (deriv riemannZeta ((1 + a : ℝ) : ℂ) / riemannZeta ((1 + a : ℝ) : ℂ)).re
     + 4 * vonMangoldtTail a x
 
-/-- **Bach, Lemma 6.1** (p. 370), as a named hypothesis. The paper:
+/-- **Bach, Lemma 6.1** (p. 370), as a statement (proved: `ArcsMiller.bachLemma61`). The paper:
 
 > *Let χ be a nonprincipal character on ℤ/(m)\* with χ(n) = 1 for all positive n < x. Then, if
 > 0 < a < 1,* `√x/(a + 1)² ≤ (1/(2a + 1))(1 + r(x))[log m + t(x)] + s(x)`,
 
 with `m > 2` (p. 369) and `r`, `s`, `t` as in `bachR`, `bachS`, `bachT`.
 
-Three choices, each making this hypothesis weaker than the printed lemma:
+Three choices, each making this statement weaker than the printed lemma:
 
 * `a = 1/2` only: the value used in the proof of Theorem 2 (p. 372).
 * `x ≥ 2 (log 1000)²` only: the paper gives no range for `x`. Read for every real `x > 0` the
