@@ -25,6 +25,31 @@ namespace ArcsMiller
 
 open Complex LeanBase.Classical DirichletCharacter
 
+/-- GRH passes from a character `χ ≠ 1` to the primitive character `χ*` that induces it: if every
+zero of `L(s, χ)` with `0 < Re s < 1` has `Re s = 1/2`, then every zero of `Λ(s, χ*)` has
+`Re s = 1/2`. A zero of `Λ(s, χ*)` lies in the open strip, where the Gamma factor does not vanish,
+so it is a zero of `L(s, χ*)`, and `L(s, χ) = L(s, χ*) ∏_{p ∣ m} (1 − χ*(p) p^(−s))`
+(`DirichletCharacter.LFunction_changeLevel`). The Euler factors need not be nonzero. -/
+theorem grh_primitiveCharacter_of_grh {m : ℕ} [NeZero m] {χ : DirichletCharacter ℂ m}
+    [NeZero χ.conductor] (hχ : χ ≠ 1)
+    (hGRH : ∀ s : ℂ, LFunction χ s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2) :
+    ∀ ρ : ℂ, completedLFunction χ.primitiveCharacter ρ = 0 → ρ.re = 1 / 2 := by
+  set χ' := χ.primitiveCharacter
+  have hlev : changeLevel χ.conductor_dvd_level χ' = χ := changeLevel_primitiveCharacter χ
+  have hχ'p : χ'.IsPrimitive := primitiveCharacter_isPrimitive χ
+  have hχ'1 : χ' ≠ 1 := by
+    intro h1
+    apply hχ
+    rw [← hlev, h1, map_one]
+  intro ρ hρ
+  obtain ⟨h0, h1⟩ := re_mem_Ioo_of_zero hχ'p hχ'1 hρ
+  have hL' : LFunction χ' ρ = 0 := by
+    rw [completedLFunction_eq_mul χ' h0] at hρ
+    exact (mul_eq_zero.mp hρ).resolve_right (gammaFactor_ne_zero_of_re_pos χ' h0)
+  have hL : LFunction χ ρ = 0 := by
+    rw [← hlev, LFunction_changeLevel _ χ' (Or.inl hχ'1), hL', zero_mul]
+  exact hGRH ρ hL h0 h1
+
 /-- **Bach, Lemma 6.1** (p. 370), at `a = 1/2`, for `x ≥ 2 (log 1000)²`, under RH and GRH for the
 characters modulo `m`. -/
 theorem bachLemma61 : BachLemma61 := by
@@ -38,15 +63,8 @@ theorem bachLemma61 : BachLemma61 := by
     apply hχ
     rw [← hlev, h1, map_one]
   -- GRH for `χ*`
-  have hGRH' : ∀ ρ : ℂ, completedLFunction χ' ρ = 0 → ρ.re = 1 / 2 := by
-    intro ρ hρ
-    obtain ⟨h0, h1⟩ := re_mem_Ioo_of_zero hχ'p hχ'1 hρ
-    have hL' : LFunction χ' ρ = 0 := by
-      rw [completedLFunction_eq_mul χ' h0] at hρ
-      exact (mul_eq_zero.mp hρ).resolve_right (gammaFactor_ne_zero_of_re_pos χ' h0)
-    have hL : LFunction χ ρ = 0 := by
-      rw [← hlev, LFunction_changeLevel _ χ' (Or.inl hχ'1), hL', zero_mul]
-    exact hGRH χ ρ hL h0 h1
+  have hGRH' : ∀ ρ : ℂ, completedLFunction χ' ρ = 0 → ρ.re = 1 / 2 :=
+    grh_primitiveCharacter_of_grh hχ (hGRH χ)
   -- `χ*(n) = 1` for `0 < n < x`
   have hval : ∀ n : ℕ, 0 < n → (n : ℝ) < x → χ' n = 1 := by
     intro n hn hnx

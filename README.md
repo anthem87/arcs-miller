@@ -117,7 +117,8 @@ them with `BachBound`; the rest of `PLAN.md` describes the route to `BachBound` 
   term (`norm_Jpair_le`).
 * `ArcsMiller/Lemma61Bound.lean`: the archimedean term, the sums over zeros, and Lemma 6.1 for a
   primitive character (`bach_lemma61_primitive`).
-* `ArcsMiller/Lemma61Proof.lean`: `bachLemma61`, through the primitive character.
+* `ArcsMiller/Lemma61Proof.lean`: `bachLemma61`, through the primitive character;
+  `grh_primitiveCharacter_of_grh` passes GRH from `χ` to the primitive character inducing it.
 * `ArcsMiller/Grh.lean`: ERH for `ζ` and every character mod `m` from `TettiPrimitivi`.
 * `ArcsMiller/Character.lean`: a proper subgroup lies in the kernel of a nonprincipal character.
 * `ArcsMiller/Numerics/`: `ψ(3/4)`, `ψ(5/4)`; `ζ′/ζ(3/2)`; the tail of `Σ Λ(n)/n^(3/2)`.

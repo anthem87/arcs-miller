@@ -40,6 +40,7 @@ open ArcsMiller
 #print axioms norm_Jpair_le
 #print axioms norm_tsum_Jpair_le
 #print axioms bach_lemma61_primitive
+#print axioms grh_primitiveCharacter_of_grh
 #print axioms bachLemma61
 #print axioms bachBound_of_tetti
 #print axioms millerTest_correct_of_tetti
