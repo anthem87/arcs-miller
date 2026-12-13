@@ -1,0 +1,4 @@
+/.lake
+/checks/.venv
+# Local copies of the cited papers (AMS copyright) and of the paper sources: never tracked
+/refs/

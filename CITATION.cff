@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the paper that describes it."
+title: "arcs-miller v0.1.0: Lean 4 formalization of Bach's bound and the deterministic Miller test"
+type: software
+version: v0.1.0
+date-released: 2026-12-11
+doi: 10.5281/zenodo.25104620
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/anthem87/arcs-miller"
+authors:
+  - family-names: Mennillo
+    given-names: Antonio
+    orcid: "https://orcid.org/0009-0001-5978-6015"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25104620
+    description: "Software, release v0.1.0"
+  - type: doi
+    value: 10.5281/zenodo.25104619
+    description: "Software, all versions"
+  - type: doi
+    value: 10.5281/zenodo.25104590
+    description: "Paper"
+preferred-citation:
+  type: article
+  title: "A formalization of the correctness of a deterministic Miller primality test through the arcs of subset sums on primes and their bound"
+  authors:
+    - family-names: Mennillo
+      given-names: Antonio
+      orcid: "https://orcid.org/0009-0001-5978-6015"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25104590
+  url: "https://doi.org/10.5281/zenodo.25104590"
